@@ -1,0 +1,46 @@
+[
+  [
+    "Cobro en pedido devuelto",
+    "PED-100063"
+  ],
+  [
+    "Comisión distinta a la tarifa",
+    "PED-100021"
+  ],
+  [
+    "Comisión distinta a la tarifa",
+    "PED-100032"
+  ],
+  [
+    "Devuelto sin registrar",
+    "PED-100049"
+  ],
+  [
+    "Duplicado en la liquidación",
+    "PED-100015"
+  ],
+  [
+    "Monto distinto",
+    "PED-100005"
+  ],
+  [
+    "Monto distinto",
+    "PED-100019"
+  ],
+  [
+    "No es contra entrega",
+    "PED-100001"
+  ],
+  [
+    "No existe en la tienda",
+    "PED-999001"
+  ],
+  [
+    "No liquidado",
+    "PED-100008"
+  ],
+  [
+    "No liquidado",
+    "PED-100039"
+  ]
+]

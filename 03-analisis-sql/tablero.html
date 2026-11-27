@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis de transferencias · Tablero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+  .encabezado { background: var(--grad); color: #fff; padding: 34px 0 96px; }
+  .encabezado h1 { font-size: clamp(28px, 4.5vw, 40px); font-weight: 800; margin: 8px 0; }
+  .encabezado p { margin: 0; opacity: .9; max-width: 700px; font-size: 17px; }
+  .encabezado .etiqueta { background: rgba(255, 255, 255, .18); color: #fff; }
+  .subir { margin-top: -66px; }
+  .rejilla { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; margin-top: 14px; }
+  .c4 { grid-column: span 4; } .c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c8 { grid-column: span 8; } .c12 { grid-column: span 12; }
+  .tarjeta h3 { font-size: 16px; font-weight: 700; }
+  .tarjeta .preg { color: var(--suave); font-size: 13.5px; margin: 4px 0 14px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--marca); font-size: 13px; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▸ "; }
+  details[open] summary::before { content: "▾ "; }
+  pre { font: 12px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--fondo); border: 1px solid var(--borde); border-radius: 10px; padding: 12px; overflow-x: auto; margin: 8px 0 0; color: var(--texto); }
+  .dona-env { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: center; }
+  .dona-leyenda { display: grid; gap: 8px; font-size: 14px; }
+  .dona-leyenda div { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; }
+  .dona-leyenda i { width: 12px; height: 12px; border-radius: 4px; }
+  .dona-leyenda b { font-variant-numeric: tabular-nums; }
+  .hallazgos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .hallazgo .cifra { font-size: 30px; font-weight: 800; letter-spacing: -.02em; background: var(--grad-texto); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hallazgo h3 { margin: 4px 0 6px; }
+  .hallazgo p { margin: 0; color: var(--suave); font-size: 14px; }
+  .calidad { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .calidad li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--fondo); font-size: 14px; }
+  .calidad li b { font-variant-numeric: tabular-nums; }
+  .seccion-titulo { margin: 34px 0 4px; font-size: 22px; font-weight: 800; }
+  @media (max-width: 960px) { .c4, .c5, .c6, .c7, .c8 { grid-column: span 12; } }
+  @media (max-width: 480px) { .dona-env { grid-template-columns: 1fr; justify-items: center; } }
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="contenedor">
+    <a class="logo" href="../"><span class="monograma">JC</span> Javier Caceres</a>
+    <nav><a href="./">Consultas y explicación</a></nav>
+  </div>
+</header>
+
+<div class="encabezado">
+  <div class="contenedor">
+    <span class="etiqueta">SQL · SQLite · datos inventados</span>
+    <h1>Análisis de transferencias</h1>
+    <p>Banco ficticio, septiembre a noviembre de 2026. Cada gráfica sale de una consulta SQL; tocá “Ver SQL” para verla.</p>
+  </div>
+</div>
+
+<main class="contenedor" style="padding-bottom:40px">
+  <div class="kpis subir" id="kpis"></div>
+
+  <div class="rejilla">
+    <div class="tarjeta c5" id="g01"></div>
+    <div class="tarjeta c7" id="g02"></div>
+    <div class="tarjeta c12" id="g08"></div>
+    <div class="tarjeta c6" id="g04"></div>
+    <div class="tarjeta c6" id="g05"></div>
+    <div class="tarjeta c7" id="g06"></div>
+    <div class="tarjeta c5" id="g09"></div>
+    <div class="tarjeta c8" id="g03"></div>
+    <div class="tarjeta c4" id="g10"></div>
+  </div>
+
+  <h2 class="seccion-titulo">Hallazgos</h2>
+  <p style="color:var(--suave);margin:0 0 14px">Lo que diría en una reunión, con las cifras de arriba.</p>
+  <div class="hallazgos" id="hallazgos"></div>
+</main>
+
+<div class="tip" id="tip"></div>
+<footer class="pie"><div class="contenedor">Proyecto de portafolio de Javier Caceres · todos los datos son inventados · generado con <code>python3 correr.py</code>.</div></footer>
+
+<script src="tablero-datos.js"></script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var num = function (n, d) { return Number(n).toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); };
+var millones = function (q) { return 'Q' + num(q / 1e6, 1) + ' M'; };
+var miles = function (q) { return 'Q' + num(q / 1e3, 0) + ' mil'; };
+var SERIES = ['var(--serie-1)', 'var(--serie-2)', 'var(--serie-3)', 'var(--serie-4)', 'var(--serie-5)', 'var(--serie-6)'];
+
+// Convierte el resultado de una consulta en una lista de objetos.
+function filas(clave) {
+  var d = DATOS[clave];
+  return d.filas.map(function (f) { var o = {}; d.columnas.forEach(function (c, i) { o[c] = f[i]; }); return o; });
+}
+
+function tarjeta(id, clave, titulo, cuerpo) {
+  var d = DATOS[clave];
+  $(id).innerHTML = '<h3>' + titulo + '</h3><p class="preg">' + esc(d.pregunta) + '</p>' + cuerpo +
+    '<details><summary>Ver SQL</summary><pre>' + esc(d.sql.trim()) + '</pre></details>';
+}
+
+// ---------- Gráficas en SVG ----------
+function dona(datos) {
+  var total = datos.reduce(function (a, d) { return a + d.valor; }, 0), ang = -Math.PI / 2, r = 70, g = 22, partes = '';
+  datos.forEach(function (d, i) {
+    var a2 = ang + d.valor / total * Math.PI * 2, grande = a2 - ang > Math.PI ? 1 : 0;
+    var p = function (a, rr) { return (85 + rr * Math.cos(a)).toFixed(2) + ' ' + (85 + rr * Math.sin(a)).toFixed(2); };
+    partes += '<path data-tip="' + esc(d.nombre + ': ' + d.valor + ' (' + num(d.valor / total * 100, 1) + ' %)') + '" fill="' + (d.color || SERIES[i]) + '" d="M' + p(ang, r) +
+      ' A' + r + ' ' + r + ' 0 ' + grande + ' 1 ' + p(a2, r) + ' L' + p(a2, r - g) + ' A' + (r - g) + ' ' + (r - g) + ' 0 ' + grande + ' 0 ' + p(ang, r - g) + 'Z"/>';
+    ang = a2;
+  });
+  return '<svg class="grafica" viewBox="0 0 170 170" role="img" aria-label="Gráfica de dona">' + partes +
+    '<text x="85" y="82" text-anchor="middle" style="font-size:24px;font-weight:800;fill:var(--texto)">' + total + '</text>' +
+    '<text x="85" y="100" text-anchor="middle">transferencias</text></svg>';
+}
+
+function barrasH(datos, formato, opciones) {
+  opciones = opciones || {};
+  var alto = 30, ancho = 520, izq = opciones.izq || 170, max = Math.max.apply(null, datos.map(function (d) { return d.valor; })) * 1.12;
+  var svg = '<svg class="grafica" viewBox="0 0 ' + ancho + ' ' + (datos.length * alto + 6) + '" role="img" aria-label="Gráfica de barras">';
+  datos.forEach(function (d, i) {
+    var y = i * alto + 4, w = Math.max(2, d.valor / max * (ancho - izq - 70));
+    svg += '<text x="' + (izq - 10) + '" y="' + (y + 16) + '" text-anchor="end" style="font-size:12.5px;fill:var(--texto)">' + esc(d.nombre) + '</text>' +
+      '<rect data-tip="' + esc(d.nombre + ': ' + formato(d.valor)) + '" x="' + izq + '" y="' + (y + 3) + '" width="' + w + '" height="' + (alto - 10) + '" rx="5" fill="' + (d.color || SERIES[0]) + '"/>' +
+      '<text class="valor-barra" x="' + (izq + w + 6) + '" y="' + (y + 16) + '">' + formato(d.valor) + '</text>';
+  });
+  if (opciones.referencia != null) {
+    var x = izq + opciones.referencia / max * (ancho - izq - 70);
+    svg += '<line x1="' + x + '" x2="' + x + '" y1="0" y2="' + (datos.length * alto + 4) + '" stroke="var(--suave)" stroke-dasharray="4 4"/>';
+  }
+  return svg + '</svg>';
+}
+
+function columnas(etiquetas, series, formato, opciones) {
+  opciones = opciones || {};
+  var ancho = 640, alto = 220, abajo = 26, arriba = 10, izq = 8;
+  var totales = etiquetas.map(function (_, i) { return series.reduce(function (a, s) { return a + s.valores[i]; }, 0); });
+  var max = Math.max.apply(null, totales) * 1.15, paso = (ancho - izq) / etiquetas.length, w = paso * (opciones.grosor || 0.62);
+  var y = function (v) { return arriba + (1 - v / max) * (alto - abajo - arriba); };
+  var svg = '<svg class="grafica" viewBox="0 0 ' + ancho + ' ' + alto + '" role="img" aria-label="Gráfica de columnas">';
+  svg += '<line class="eje" x1="0" x2="' + ancho + '" y1="' + (alto - abajo) + '" y2="' + (alto - abajo) + '"/>';
+  etiquetas.forEach(function (e, i) {
+    var x = izq + i * paso + (paso - w) / 2, base = 0;
+    series.forEach(function (s, k) {
+      var v = s.valores[i], y1 = y(base + v), y0 = y(base);
+      svg += '<rect data-tip="' + esc(e + ' · ' + s.nombre + ': ' + formato(v)) + '" x="' + x.toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + Math.max(1, y0 - y1).toFixed(1) +
+        '" rx="' + (k === series.length - 1 ? 5 : 0) + '" fill="' + s.color + '"/>';
+      base += v;
+    });
+    if (opciones.valores) svg += '<text class="valor-barra" x="' + (x + w / 2) + '" y="' + (y(totales[i]) - 6) + '" text-anchor="middle">' + formato(totales[i]) + '</text>';
+    svg += '<text x="' + (x + w / 2) + '" y="' + (alto - 8) + '" text-anchor="middle">' + esc(e) + '</text>';
+  });
+  return svg + '</svg>';
+}
+
+function lineas(etiquetas, series, formato) {
+  var ancho = 900, alto = 240, abajo = 26, arriba = 14, izq = 52, der = 12;
+  var todos = [].concat.apply([], series.map(function (s) { return s.valores.filter(function (v) { return v != null; }); }));
+  var min = Math.min.apply(null, todos) * 0.85, max = Math.max.apply(null, todos) * 1.08;
+  var x = function (i) { return izq + i * (ancho - izq - der) / (etiquetas.length - 1); };
+  var y = function (v) { return arriba + (1 - (v - min) / (max - min)) * (alto - abajo - arriba); };
+  var svg = '<svg class="grafica" viewBox="0 0 ' + ancho + ' ' + alto + '" role="img" aria-label="Gráfica de líneas">';
+  for (var k = 0; k <= 3; k++) {
+    var v = min + (max - min) * k / 3;
+    svg += '<line class="eje" x1="' + izq + '" x2="' + (ancho - der) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke-dasharray="' + (k ? '3 5' : '') + '"/>' +
+      '<text x="' + (izq - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + formato(v) + '</text>';
+  }
+  series.forEach(function (s, n) {
+    var pts = s.valores.map(function (v, i) { return x(i).toFixed(1) + ',' + y(v).toFixed(1); });
+    if (s.area) svg += '<polygon fill="' + s.color + '" opacity=".12" points="' + x(0) + ',' + y(min) + ' ' + pts.join(' ') + ' ' + x(s.valores.length - 1) + ',' + y(min) + '"/>';
+    svg += '<polyline fill="none" stroke="' + s.color + '" stroke-width="' + (n ? 2 : 3) + '" stroke-dasharray="' + (s.punteada ? '6 5' : '') + '" stroke-linejoin="round" points="' + pts.join(' ') + '"/>';
+    if (!s.punteada) s.valores.forEach(function (v, i) {
+      svg += '<circle data-tip="' + esc(etiquetas[i] + ' · ' + s.nombre + ': ' + formato(v)) + '" cx="' + x(i) + '" cy="' + y(v) + '" r="5" fill="var(--tarjeta)" stroke="' + s.color + '" stroke-width="2.5"/>';
+    });
+  });
+  etiquetas.forEach(function (e, i) { svg += '<text x="' + x(i) + '" y="' + (alto - 6) + '" text-anchor="middle">' + esc(e) + '</text>'; });
+  return svg + '</svg>';
+}
+
+function leyenda(items) { return '<div class="leyenda">' + items.map(function (it) { return '<span><i style="background:' + it[1] + '"></i>' + esc(it[0]) + '</span>'; }).join('') + '</div>'; }
+
+// ---------- Armar el tablero ----------
+var estados = filas('01_resumen_por_estado'), meses = filas('02_volumen_mensual');
+var total = estados.reduce(function (a, e) { return a + e.cantidad; }, 0);
+var monto = estados.reduce(function (a, e) { return a + e.monto_q; }, 0);
+var porEstado = {}; estados.forEach(function (e) { porEstado[e.estado] = e; });
+var enProceso = porEstado.ingresada.monto_q + porEstado.validada.monto_q;
+var problema = porEstado.rechazada.pct_cantidad + porEstado.devuelta.pct_cantidad;
+
+$('kpis').innerHTML = [
+  [num(total), 'transferencias en ' + meses.reduce(function (a, m) { return a + m.dias_habiles; }, 0) + ' días hábiles'],
+  [millones(monto), 'monto total enviado'],
+  [num(porEstado.aprobada.pct_cantidad, 1) + ' %', 'se aprueban', 'bueno'],
+  [num(problema, 1) + ' %', 'rechazadas o devueltas', 'malo'],
+  [millones(enProceso), 'todavía en proceso']
+].map(function (k) { return '<div class="kpi ' + (k[2] || '') + '"><div class="valor">' + k[0] + '</div><div class="nombre">' + k[1] + '</div></div>'; }).join('');
+
+var ESTADO_COLOR = { aprobada: 'var(--serie-2)', validada: 'var(--serie-1)', ingresada: 'var(--serie-5)', rechazada: 'var(--serie-4)', devuelta: 'var(--serie-3)' };
+var ordenEstados = ['aprobada', 'validada', 'ingresada', 'devuelta', 'rechazada'];
+var donaSvg = dona(ordenEstados.map(function (e) { return { nombre: e, valor: porEstado[e].cantidad, color: ESTADO_COLOR[e] }; }));
+tarjeta('g01', '01_resumen_por_estado', 'Cómo terminan', '<div class="dona-env">' + donaSvg + '<div class="dona-leyenda">' +
+  ordenEstados.map(function (e) { return '<div><i style="background:' + ESTADO_COLOR[e] + '"></i><span>' + e + '</span><b>' + num(porEstado[e].pct_cantidad, 1) + ' %</b></div>'; }).join('') + '</div></div>');
+
+var nombreMes = { '09': 'Septiembre', '10': 'Octubre', '11': 'Noviembre*' };
+tarjeta('g02', '02_volumen_mensual', 'Volumen por mes',
+  columnas(meses.map(function (m) { return nombreMes[m.mes.slice(5)]; }), [{ nombre: 'Monto', valores: meses.map(function (m) { return m.monto_q; }), color: 'var(--serie-1)' }], millones, { valores: true, grosor: 0.5 }) +
+  '<div class="leyenda">' + meses.map(function (m) { return '<span>' + nombreMes[m.mes.slice(5)] + ': ' + m.transferencias + ' transf. · ticket ' + miles(m.ticket_promedio_q) + ' · ' + m.pct_aprobadas + ' % aprobadas</span>'; }).join('') +
+  '<span>* hasta el 13 de noviembre (' + meses[2].dias_habiles + ' días hábiles)</span></div>');
+
+var semanas = filas('08_acumulado_semanal');
+tarjeta('g08', '08_acumulado_semanal', 'Monto aprobado por semana',
+  lineas(semanas.map(function (s) { return s.desde.slice(8) + '/' + s.desde.slice(5, 7); }), [
+    { nombre: 'Monto aprobado', valores: semanas.map(function (s) { return s.monto_q; }), color: 'var(--serie-1)', area: true },
+    { nombre: 'Promedio móvil 3 semanas', valores: semanas.map(function (s) { return s.promedio_movil_3s; }), color: 'var(--serie-3)', punteada: true }
+  ], millones) + leyenda([['Monto aprobado (semana que empieza en la fecha)', 'var(--serie-1)'], ['Promedio móvil de 3 semanas', 'var(--serie-3)']]));
+
+var bancos = filas('04_bancos_destino');
+tarjeta('g04', '04_bancos_destino', 'Bancos destino (ficticios)',
+  barrasH(bancos.map(function (b) { return { nombre: b.nombre, valor: b.pct_monto, color: b.lugar <= 4 ? 'var(--serie-1)' : 'var(--serie-6)' }; }), function (v) { return num(v, 1) + ' %'; }, { izq: 190 }) +
+  leyenda([['Los 4 primeros suman ' + num(bancos.slice(0, 4).reduce(function (a, b) { return a + b.pct_monto; }, 0), 1) + ' % del monto', 'var(--serie-1)']]));
+
+var agencias = filas('05_problemas_por_agencia');
+var promedioAg = agencias.reduce(function (a, g) { return a + g.con_problema; }, 0) / agencias.reduce(function (a, g) { return a + g.transferencias; }, 0) * 100;
+tarjeta('g05', '05_problemas_por_agencia', 'Rechazos y devoluciones por agencia',
+  barrasH(agencias.map(function (g) { return { nombre: g.agencia + ' (' + g.transferencias + ')', valor: g.pct_problema, color: g.pct_problema > promedioAg * 1.25 ? 'var(--serie-4)' : 'var(--serie-2)' }; }),
+    function (v) { return num(v, 1) + ' %'; }, { referencia: promedioAg, izq: 150 }) +
+  leyenda([['Más de 25 % arriba del promedio', 'var(--serie-4)'], ['Resto', 'var(--serie-2)'], ['Línea: promedio ' + num(promedioAg, 1) + ' %', 'var(--suave)']]));
+
+var horas = filas('06_horas_pico');
+tarjeta('g06', '06_horas_pico', 'Carga por hora del día',
+  columnas(horas.map(function (h) { return h.hora.slice(0, 2) + 'h'; }), [
+    { nombre: 'Inmediatas', valores: horas.map(function (h) { return h.inmediatas; }), color: 'var(--serie-1)' },
+    { nombre: 'Diferidas', valores: horas.map(function (h) { return h.diferidas; }), color: 'var(--serie-2)' }
+  ], function (v) { return num(v); }, { valores: true }) + leyenda([['Inmediatas', 'var(--serie-1)'], ['Diferidas', 'var(--serie-2)']]));
+
+var calidad = filas('09_calidad_de_datos');
+tarjeta('g09', '09_calidad_de_datos', 'Calidad de datos', '<ul class="calidad">' + calidad.map(function (c) {
+  return '<li><span>' + (c.casos ? '⚠️ ' : '✅ ') + esc(c.regla) + '</span><b style="color:' + (c.casos ? 'var(--alerta)' : 'var(--ok)') + '">' + c.casos + '</b></li>';
+}).join('') + '</ul>');
+
+var topClientes = filas('03_top_clientes');
+tarjeta('g03', '03_top_clientes', 'Top 10 clientes por monto aprobado', '<div class="tabla-env"><table><thead><tr><th>#</th><th>Cliente</th><th>Tipo</th><th>Departamento</th><th class="n">Transf.</th><th class="n">Monto aprobado</th></tr></thead><tbody>' +
+  topClientes.map(function (c, i) {
+    return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(c.nombre) + '</b></td><td><span class="pill ' + (c.tipo_cliente === 'Empresa' ? 'info' : 'gris') + '">' + c.tipo_cliente + '</span></td><td>' + esc(c.departamento) +
+      '</td><td class="n">' + c.transferencias + '</td><td class="n">Q' + num(c.monto_aprobado_q, 2) + '</td></tr>';
+  }).join('') + '</tbody></table></div>');
+
+var tipos = filas('10_personas_vs_empresas');
+var totalTipos = tipos.reduce(function (a, t) { return a + t.monto_q; }, 0);
+tarjeta('g10', '10_personas_vs_empresas', 'Personas contra empresas',
+  dona(tipos.map(function (t) { return { nombre: t.tipo_cliente, valor: t.transferencias }; })) +
+  '<div class="dona-leyenda" style="margin-top:12px">' + tipos.map(function (t, i) {
+    return '<div><i style="background:' + SERIES[i] + '"></i><span>' + t.tipo_cliente + ' · ' + t.clientes + ' clientes · ticket ' + miles(t.ticket_promedio_q) + '</span><b>' + num(t.monto_q / totalTipos * 100, 0) + ' %</b></div>';
+  }).join('') + '</div><p class="preg" style="margin:10px 0 0">% = parte del monto total.</p>');
+
+// ---------- Hallazgos ----------
+var peorAg = agencias[0], mejorAg = agencias[agencias.length - 1];
+var pico = horas.slice().sort(function (a, b) { return b.total - a.total; })[0];
+var personas = tipos.filter(function (t) { return t.tipo_cliente === 'Persona'; })[0];
+$('hallazgos').innerHTML = [
+  [num(problema, 0) + ' %', 'Una de cada cinco termina con problema', 'Entre rechazadas y devueltas. Bajar ese número ahorra reprocesos a todo el equipo.'],
+  [num(peorAg.pct_problema / mejorAg.pct_problema, 1) + '×', 'Una agencia duplica a otra', peorAg.agencia + ' tiene ' + num(peorAg.pct_problema, 1) + ' % de problemas contra ' + num(mejorAg.pct_problema, 1) + ' % de ' + mejorAg.agencia + '. Con ~50 casos cada una, es una alerta para revisar, no una conclusión.'],
+  [millones(enProceso), 'Esperando en el flujo', 'Lo ingresado y validado sin aprobar. Vale la pena darle seguimiento por antigüedad.'],
+  [pico.hora, 'La hora pico', pico.total + ' transferencias entran a esa hora. Sirve para planificar turnos de validación.'],
+  [num(personas.monto_q / totalTipos * 100, 0) + ' %', 'Las personas mueven casi todo', 'Las empresas son pocas pero con ticket más alto: ' + miles(tipos[0].ticket_promedio_q) + ' contra ' + miles(personas.ticket_promedio_q) + '.'],
+  [calidad.filter(function (c) { return !c.casos; }).length + ' de ' + calidad.length, 'Reglas de calidad sin problemas', 'Solo hay transferencias sin agencia y clientes sin movimiento; hay que explicarlos antes de usar la agencia para decidir.']
+].map(function (h) { return '<div class="tarjeta hallazgo"><div class="cifra">' + h[0] + '</div><h3>' + h[1] + '</h3><p>' + esc(h[2]) + '</p></div>'; }).join('');
+
+// Tooltips de las gráficas
+var tip = $('tip');
+document.addEventListener('mousemove', function (ev) {
+  var t = ev.target.closest && ev.target.closest('[data-tip]');
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.textContent = t.getAttribute('data-tip');
+  tip.style.left = Math.min(ev.clientX + 12, window.innerWidth - tip.offsetWidth - 8) + 'px';
+  tip.style.top = (ev.clientY + 14) + 'px';
+  tip.style.opacity = 1;
+});
+</script>
+</body>
+</html>

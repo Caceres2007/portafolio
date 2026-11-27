@@ -1,0 +1,131 @@
+﻿pedido,fecha,cliente,metodo_pago,total,estado
+PED-100001,2026-11-02,Carlos Morales,Tarjeta,405.48,Entregado
+PED-100002,2026-11-02,Andrea López,Contra entrega,1015.80,Entregado
+PED-100003,2026-11-02,Carlos Morales,Contra entrega,167.80,Entregado
+PED-100004,2026-11-02,Rodrigo Juárez,Contra entrega,305.62,Entregado
+PED-100005,2026-11-02,Ana García,Contra entrega,409.63,Entregado
+PED-100006,2026-11-03,Carlos Méndez,Tarjeta,248.79,Entregado
+PED-100007,2026-11-03,José Fuentes,Contra entrega,515.52,Entregado
+PED-100008,2026-11-03,Andrea López,Contra entrega,647.17,Entregado
+PED-100009,2026-11-03,María Fuentes,Transferencia,768.57,Entregado
+PED-100010,2026-11-03,Rodrigo López,Transferencia,297.03,Entregado
+PED-100011,2026-11-03,Luis Morales,Contra entrega,424.30,Entregado
+PED-100012,2026-11-04,Gabriela Méndez,Transferencia,639.29,Entregado
+PED-100013,2026-11-04,María López,Contra entrega,923.41,Entregado
+PED-100014,2026-11-04,Carlos García,Tarjeta,1000.68,Entregado
+PED-100015,2026-11-04,Rodrigo Juárez,Contra entrega,883.86,Entregado
+PED-100016,2026-11-04,Ana Morales,Contra entrega,1052.04,Entregado
+PED-100017,2026-11-04,María López,Tarjeta,570.81,Entregado
+PED-100018,2026-11-05,Rodrigo Méndez,Contra entrega,1193.67,Pendiente
+PED-100019,2026-11-05,Gabriela Herrera,Contra entrega,1204.57,Entregado
+PED-100020,2026-11-05,Andrea Juárez,Contra entrega,1021.47,Entregado
+PED-100021,2026-11-05,Pablo Ramírez,Contra entrega,1221.79,Entregado
+PED-100022,2026-11-05,Andrea Herrera,Contra entrega,226.31,Pendiente
+PED-100023,2026-11-05,Sofía García,Contra entrega,188.71,Entregado
+PED-100024,2026-11-06,Lucía Ramírez,Tarjeta,128.26,Entregado
+PED-100025,2026-11-06,Andrea Pérez,Contra entrega,374.53,Entregado
+PED-100026,2026-11-06,Andrea Castillo,Tarjeta,1204.70,Entregado
+PED-100027,2026-11-06,Lucía García,Tarjeta,429.69,Entregado
+PED-100028,2026-11-06,Rodrigo Castillo,Contra entrega,1192.99,Pendiente
+PED-100029,2026-11-06,Luis Castillo,Transferencia,710.42,Entregado
+PED-100030,2026-11-07,Sofía Méndez,Tarjeta,305.71,Entregado
+PED-100031,2026-11-07,Andrea Pérez,Tarjeta,1065.56,Entregado
+PED-100032,2026-11-07,José Castillo,Contra entrega,191.62,Entregado
+PED-100033,2026-11-07,Luis López,Contra entrega,788.64,Entregado
+PED-100034,2026-11-07,Andrea García,Tarjeta,1041.93,Entregado
+PED-100035,2026-11-07,Sofía Castillo,Contra entrega,765.63,Entregado
+PED-100036,2026-11-08,Andrea Morales,Contra entrega,322.60,Entregado
+PED-100037,2026-11-08,Gabriela Méndez,Tarjeta,925.39,Entregado
+PED-100038,2026-11-08,Carlos Morales,Contra entrega,203.60,Entregado
+PED-100039,2026-11-08,Carlos Fuentes,Contra entrega,771.03,Entregado
+PED-100040,2026-11-08,Ana Morales,Contra entrega,872.19,Entregado
+PED-100041,2026-11-08,Luis Juárez,Contra entrega,478.09,Entregado
+PED-100042,2026-11-09,Andrea García,Contra entrega,325.80,Entregado
+PED-100043,2026-11-09,Diego Morales,Tarjeta,800.25,Devuelto
+PED-100044,2026-11-09,Luis López,Tarjeta,294.57,Entregado
+PED-100045,2026-11-09,Diego Pérez,Tarjeta,583.83,Entregado
+PED-100046,2026-11-09,Ana Ramírez,Tarjeta,173.99,Pendiente
+PED-100047,2026-11-09,Carlos Morales,Tarjeta,188.22,Entregado
+PED-100048,2026-11-10,Sofía Castillo,Contra entrega,597.96,Entregado
+PED-100049,2026-11-10,Diego Juárez,Contra entrega,143.80,Entregado
+PED-100050,2026-11-10,Ana López,Contra entrega,753.55,Entregado
+PED-100051,2026-11-10,Lucía Herrera,Transferencia,262.98,Entregado
+PED-100052,2026-11-10,Ana García,Contra entrega,1227.84,Entregado
+PED-100053,2026-11-10,Diego Castillo,Contra entrega,392.60,Pendiente
+PED-100054,2026-11-11,Andrea Herrera,Contra entrega,1071.76,Pendiente
+PED-100055,2026-11-11,Pablo Juárez,Contra entrega,121.65,Entregado
+PED-100056,2026-11-11,Pablo Herrera,Contra entrega,110.72,Entregado
+PED-100057,2026-11-11,Ana Juárez,Contra entrega,251.35,Entregado
+PED-100058,2026-11-11,Luis Morales,Contra entrega,824.92,Entregado
+PED-100059,2026-11-11,Carlos Fuentes,Contra entrega,791.68,Pendiente
+PED-100060,2026-11-12,Gabriela Fuentes,Contra entrega,594.48,Entregado
+PED-100061,2026-11-12,Carlos Méndez,Contra entrega,386.79,Entregado
+PED-100062,2026-11-12,Gabriela Castillo,Contra entrega,925.39,Entregado
+PED-100063,2026-11-12,Ana Herrera,Contra entrega,140.08,Devuelto
+PED-100064,2026-11-12,Luis Juárez,Tarjeta,176.04,Entregado
+PED-100065,2026-11-12,Luis Morales,Contra entrega,502.45,Entregado
+PED-100066,2026-11-13,Andrea Castillo,Contra entrega,1137.80,Entregado
+PED-100067,2026-11-13,Andrea Pérez,Tarjeta,902.17,Pendiente
+PED-100068,2026-11-13,Luis García,Tarjeta,914.51,Entregado
+PED-100069,2026-11-13,Andrea García,Contra entrega,1018.10,Devuelto
+PED-100070,2026-11-13,José Morales,Contra entrega,985.58,Entregado
+PED-100071,2026-11-13,Diego Castillo,Tarjeta,707.44,Entregado
+PED-100072,2026-11-14,Gabriela Ramírez,Transferencia,165.97,Entregado
+PED-100073,2026-11-14,Sofía Castillo,Tarjeta,482.19,Entregado
+PED-100074,2026-11-14,Lucía Juárez,Contra entrega,969.93,Entregado
+PED-100075,2026-11-14,Rodrigo García,Contra entrega,1202.50,Entregado
+PED-100076,2026-11-14,Andrea García,Contra entrega,808.50,Entregado
+PED-100077,2026-11-14,Ana Méndez,Contra entrega,522.95,Entregado
+PED-100078,2026-11-15,José Juárez,Contra entrega,179.73,Entregado
+PED-100079,2026-11-15,Rodrigo García,Transferencia,858.51,Entregado
+PED-100080,2026-11-15,Sofía Ramírez,Transferencia,257.99,Entregado
+PED-100081,2026-11-15,Lucía Morales,Contra entrega,480.40,Entregado
+PED-100082,2026-11-15,Lucía Pérez,Contra entrega,186.68,Entregado
+PED-100083,2026-11-15,Diego Méndez,Transferencia,1115.31,Entregado
+PED-100084,2026-11-16,Carlos Pérez,Contra entrega,343.31,Entregado
+PED-100085,2026-11-16,Luis Castillo,Tarjeta,410.17,Entregado
+PED-100086,2026-11-16,Andrea Méndez,Contra entrega,935.65,Entregado
+PED-100087,2026-11-16,Sofía Fuentes,Transferencia,387.37,Entregado
+PED-100088,2026-11-16,Pablo Ramírez,Transferencia,187.08,Entregado
+PED-100089,2026-11-16,Pablo Juárez,Contra entrega,616.99,Entregado
+PED-100090,2026-11-17,María Pérez,Contra entrega,294.14,Devuelto
+PED-100091,2026-11-17,Andrea Morales,Tarjeta,1102.10,Entregado
+PED-100092,2026-11-17,José Fuentes,Contra entrega,915.62,Entregado
+PED-100093,2026-11-17,María Juárez,Contra entrega,988.39,Entregado
+PED-100094,2026-11-17,Rodrigo Castillo,Contra entrega,572.43,Entregado
+PED-100095,2026-11-17,Lucía García,Contra entrega,916.53,Entregado
+PED-100096,2026-11-18,Ana Castillo,Tarjeta,763.19,Entregado
+PED-100097,2026-11-18,Pablo Méndez,Contra entrega,805.19,Entregado
+PED-100098,2026-11-18,Andrea Herrera,Contra entrega,325.10,Entregado
+PED-100099,2026-11-18,Sofía López,Tarjeta,1009.63,Pendiente
+PED-100100,2026-11-18,José López,Contra entrega,856.67,Entregado
+PED-100101,2026-11-18,María Morales,Tarjeta,926.84,Entregado
+PED-100102,2026-11-19,Carlos Herrera,Tarjeta,105.57,Entregado
+PED-100103,2026-11-19,Lucía Fuentes,Tarjeta,641.92,Entregado
+PED-100104,2026-11-19,Lucía Morales,Contra entrega,692.99,Entregado
+PED-100105,2026-11-19,Luis Ramírez,Contra entrega,1215.02,Entregado
+PED-100106,2026-11-19,Andrea Herrera,Contra entrega,957.14,Entregado
+PED-100107,2026-11-19,Luis Herrera,Contra entrega,1156.93,Entregado
+PED-100108,2026-11-20,Andrea Fuentes,Contra entrega,741.16,Entregado
+PED-100109,2026-11-20,Pablo Juárez,Contra entrega,625.08,Entregado
+PED-100110,2026-11-20,Sofía Herrera,Contra entrega,629.46,Devuelto
+PED-100111,2026-11-20,Gabriela Castillo,Contra entrega,1145.82,Entregado
+PED-100112,2026-11-20,Carlos Castillo,Tarjeta,866.49,Entregado
+PED-100113,2026-11-20,María Méndez,Contra entrega,352.35,Entregado
+PED-100114,2026-11-21,Sofía Morales,Contra entrega,226.36,Entregado
+PED-100115,2026-11-21,Luis Ramírez,Contra entrega,325.43,Entregado
+PED-100116,2026-11-21,Ana Morales,Contra entrega,589.96,Entregado
+PED-100117,2026-11-21,Pablo Pérez,Tarjeta,1053.98,Entregado
+PED-100118,2026-11-21,Diego Pérez,Transferencia,543.57,Entregado
+PED-100119,2026-11-21,Lucía Juárez,Transferencia,556.16,Entregado
+PED-100120,2026-11-22,Carlos Herrera,Tarjeta,835.69,Entregado
+PED-100121,2026-11-22,Lucía Méndez,Contra entrega,83.04,Entregado
+PED-100122,2026-11-22,Sofía Herrera,Tarjeta,994.19,Entregado
+PED-100123,2026-11-22,Ana Ramírez,Transferencia,745.08,Pendiente
+PED-100124,2026-11-22,Gabriela Ramírez,Contra entrega,155.03,Entregado
+PED-100125,2026-11-22,María Ramírez,Contra entrega,110.90,Entregado
+PED-100126,2026-11-23,Lucía Castillo,Contra entrega,487.36,Entregado
+PED-100127,2026-11-23,Luis Herrera,Tarjeta,375.65,Entregado
+PED-100128,2026-11-23,Carlos López,Contra entrega,503.70,Entregado
+PED-100129,2026-11-23,Ana Morales,Tarjeta,1033.58,Entregado
+PED-100130,2026-11-23,Carlos García,Contra entrega,244.73,Entregado

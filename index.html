@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Javier Caceres · Portafolio</title>
+<meta name="description" content="Portafolio de Javier Caceres: automatización en Google Workspace, conciliación de archivos y análisis con SQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+<style>
+  html[data-lang="es"] [lang="en"], html[data-lang="en"] [lang="es"] { display: none !important; }
+
+  .heroe { position: relative; overflow: hidden; padding: 72px 0 56px; }
+  .heroe::before {
+    content: ""; position: absolute; inset: -40% -10% auto auto; width: 720px; height: 720px; border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--marca) 22%, transparent), transparent);
+    pointer-events: none;
+  }
+  .heroe::after {
+    content: ""; position: absolute; inset: 15% auto auto -18%; width: 560px; height: 560px; border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--marca-2) 18%, transparent), transparent);
+    pointer-events: none;
+  }
+  .heroe .contenedor { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr .9fr; gap: 40px; align-items: center; }
+  .heroe h1 { font-size: clamp(36px, 6vw, 60px); font-weight: 800; margin: 14px 0 12px; }
+  .heroe h1 .resalta { background: var(--grad-texto); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .heroe .bajada { font-size: clamp(17px, 2.2vw, 20px); color: var(--suave); max-width: 620px; margin: 0 0 24px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+  .disponible { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--ok);
+    background: color-mix(in srgb, var(--ok) 12%, transparent); padding: 6px 12px; border-radius: 999px; }
+  .disponible::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 25%, transparent); }
+
+  .ficha { padding: 22px; }
+  .ficha .cab { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .avatar { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--grad); color: #fff; font-weight: 800; font-size: 20px; }
+  .ficha dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; margin: 0; font-size: 14.5px; }
+  .ficha dt { color: var(--suave); }
+  .ficha dd { margin: 0; font-weight: 600; }
+  .cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+  .cifras div { background: var(--fondo-2); border-radius: 12px; padding: 12px; text-align: center; }
+  .cifras b { display: block; font-size: 22px; }
+  .cifras span { font-size: 12px; color: var(--suave); }
+
+  section { padding: 56px 0; }
+  .titulo-seccion { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .titulo-seccion h2 { font-size: clamp(26px, 3.5vw, 34px); font-weight: 800; margin-top: 6px; }
+  .titulo-seccion p { color: var(--suave); margin: 0; max-width: 520px; }
+
+  .proyecto { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; padding: 0; overflow: hidden; margin-bottom: 20px; }
+  .proyecto:nth-child(even) .captura { order: 2; }
+  .captura { background: var(--grad); padding: 22px 22px 0; display: flex; align-items: flex-end; min-height: 280px; }
+  .captura img { width: 100%; display: block; border-radius: 12px 12px 0 0; box-shadow: 0 -6px 30px rgba(0, 0, 0, .25); border: 1px solid rgba(255, 255, 255, .25); border-bottom: 0; }
+  .proyecto .info { padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+  .proyecto h3 { font-size: 23px; font-weight: 750; }
+  .proyecto .etiqueta { align-self: flex-start; }
+  .proyecto .info p { margin: 0; color: var(--suave); }
+  .proyecto ul { margin: 0; padding-left: 18px; color: var(--texto); font-size: 14.5px; }
+  .proyecto li { margin: 3px 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags span { font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 8px; background: var(--fondo-2); color: var(--suave); }
+  .proyecto .acciones { margin-top: auto; padding-top: 6px; }
+
+  .habilidades { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .habilidad .icono { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--marca-suave); color: var(--marca); margin-bottom: 12px; }
+  .habilidad h3 { font-size: 17px; margin-bottom: 6px; }
+  .habilidad p { margin: 0; color: var(--suave); font-size: 14.5px; }
+
+  .principios { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; counter-reset: p; }
+  .principio { position: relative; padding-top: 52px; }
+  .principio::before { counter-increment: p; content: "0" counter(p); position: absolute; top: 18px; left: 20px; font-weight: 800; font-size: 22px; background: var(--grad-texto); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .principio h3 { font-size: 17px; margin-bottom: 6px; }
+  .principio p { margin: 0; color: var(--suave); font-size: 14.5px; }
+
+  .contacto { text-align: center; padding: 44px 24px; background: var(--grad); color: #fff; border: 0; }
+  .contacto h2 { font-size: clamp(26px, 3.5vw, 34px); font-weight: 800; }
+  .contacto p { opacity: .9; max-width: 560px; margin: 10px auto 22px; }
+  .contacto .btn { background: #fff; color: #1e1b4b; border-color: transparent; }
+  .contacto .btn.fantasma { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .5); }
+
+  @media (max-width: 860px) {
+    .heroe { padding-top: 40px; }
+    .heroe .contenedor, .proyecto { grid-template-columns: 1fr; }
+    .proyecto:nth-child(even) .captura { order: 0; }
+    .captura { min-height: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="contenedor">
+    <a class="logo" href="#inicio"><span class="monograma">JC</span> Javier Caceres</a>
+    <nav>
+      <a href="#proyectos" class="ocultar-cel"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+      <a href="#habilidades" class="ocultar-cel"><span lang="es">Habilidades</span><span lang="en">Skills</span></a>
+      <a href="#contacto" class="ocultar-cel"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      <button class="chip-btn" id="idioma" aria-label="Cambiar idioma / Switch language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="heroe">
+    <div class="contenedor">
+      <div>
+        <span class="disponible"><span lang="es">Disponible: remoto o híbrido</span><span lang="en">Open to remote or hybrid roles</span></span>
+        <h1><span lang="es">Convierto procesos manuales en <span class="resalta">sistemas que se revisan solos</span>.</span><span lang="en">I turn manual processes into <span class="resalta">systems that check themselves</span>.</span></h1>
+        <p class="bajada">
+          <span lang="es">Estudiante de Economía con énfasis en Ciencia de Datos (Universidad Rafael Landívar). Trabajo en operaciones bancarias, donde automaticé el flujo de validación de mi área y armé herramientas para cuadrar reportes que antes se revisaban a mano.</span>
+          <span lang="en">Economics student, Data Science track (Universidad Rafael Landívar, Guatemala). I work in bank operations, where I automated my team's validation workflow and built tools to reconcile reports that used to be checked by hand.</span>
+        </p>
+        <div class="acciones">
+          <a class="btn primario" href="#proyectos"><span lang="es">Ver proyectos</span><span lang="en">See projects</span> →</a>
+          <a class="btn" href="01-flujo-aprobaciones/demo/"><span lang="es">Probar una demo</span><span lang="en">Try a demo</span></a>
+        </div>
+      </div>
+      <aside class="tarjeta ficha">
+        <div class="cab">
+          <div class="avatar">JC</div>
+          <div><b>Javier Alejandro Caceres Paniagua</b><br><span style="color:var(--suave);font-size:14px">Guatemala</span></div>
+        </div>
+        <dl>
+          <dt><span lang="es">Enfoque</span><span lang="en">Focus</span></dt><dd><span lang="es">Datos · Automatización · Operaciones</span><span lang="en">Data · Automation · Operations</span></dd>
+          <dt><span lang="es">Estudio</span><span lang="en">Studies</span></dt><dd><span lang="es">Economía, Ciencia de Datos</span><span lang="en">Economics, Data Science</span></dd>
+          <dt><span lang="es">Herramientas</span><span lang="en">Tools</span></dt><dd>SQL · Python · Apps Script · Sheets</dd>
+        </dl>
+        <div class="cifras">
+          <div><b>3</b><span lang="es">proyectos</span><span lang="en">projects</span></div>
+          <div><b>24</b><span lang="es">pruebas automáticas</span><span lang="en">automated tests</span></div>
+          <div><b>100 %</b><span lang="es">datos inventados</span><span lang="en">synthetic data</span></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <section id="proyectos">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <div><span class="ojo"><span lang="es">Proyectos</span><span lang="en">Projects</span></span>
+          <h2><span lang="es">Cosas que construí</span><span lang="en">Things I built</span></h2></div>
+        <p><span lang="es">Los tres se pueden probar en el navegador. Todos los datos son inventados; nada viene de mi trabajo.</span><span lang="en">All three run in the browser. All data is synthetic; nothing comes from my employer.</span></p>
+      </div>
+
+      <article class="tarjeta proyecto">
+        <div class="captura"><img src="assets/capturas/flujo.jpg" alt="Bandeja de la app de solicitudes con tarjetas de resumen y solicitudes pendientes" loading="lazy"></div>
+        <div class="info">
+          <span class="etiqueta">Google Workspace</span>
+          <h3><span lang="es">Flujo de solicitudes con aprobación</span><span lang="en">Approval workflow app</span></h3>
+          <p><span lang="es">App web en Apps Script que usa Google Sheets como base de datos. Lleva cada solicitud por Ingreso → Revisión → Aprobación.</span><span lang="en">Apps Script web app that uses Google Sheets as its database. Every request goes through Intake → Review → Approval.</span></p>
+          <ul lang="es">
+            <li>4 roles con bandeja propia y segregación de funciones</li>
+            <li>Bitácora de auditoría y adjuntos revisados por contenido</li>
+            <li>Reporte por rango de fechas con descarga en CSV</li>
+          </ul>
+          <ul lang="en">
+            <li>4 roles with their own inbox and segregation of duties</li>
+            <li>Audit log and content-checked attachments</li>
+            <li>Date-range report with CSV export</li>
+          </ul>
+          <div class="tags"><span>Apps Script</span><span>JavaScript</span><span>Google Sheets</span><span>Drive</span></div>
+          <div class="acciones">
+            <a class="btn primario chico" href="01-flujo-aprobaciones/demo/"><span lang="es">Abrir demo</span><span lang="en">Open demo</span></a>
+            <a class="btn chico" href="01-flujo-aprobaciones/"><span lang="es">Ver código</span><span lang="en">View code</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tarjeta proyecto">
+        <div class="captura"><img src="assets/capturas/conciliador.jpg" alt="Resultado de la conciliación con tarjetas de totales y tabla de diferencias" loading="lazy"></div>
+        <div class="info">
+          <span class="etiqueta">Python · JavaScript</span>
+          <h3><span lang="es">Conciliador de archivos</span><span lang="en">File reconciliation tool</span></h3>
+          <p><span lang="es">Cruza un Excel o CSV contra un reporte de texto de ancho fijo, como los de los sistemas viejos, y explica cada diferencia.</span><span lang="en">Matches an Excel or CSV file against a legacy fixed-width text report and explains every difference.</span></p>
+          <ul lang="es">
+            <li>8 tipos de diferencia y control contra el total del reporte</li>
+            <li>Script en Python sin librerías y versión web que da lo mismo</li>
+            <li>Montos en centavos exactos, sin errores de redondeo</li>
+          </ul>
+          <ul lang="en">
+            <li>8 discrepancy types plus a control-total check</li>
+            <li>Dependency-free Python script and a matching web version</li>
+            <li>Exact money math, no rounding errors</li>
+          </ul>
+          <div class="tags"><span>Python</span><span>JavaScript</span><span>Excel</span><span>CSV</span></div>
+          <div class="acciones">
+            <a class="btn primario chico" href="02-conciliador-archivos/demo/"><span lang="es">Abrir demo</span><span lang="en">Open demo</span></a>
+            <a class="btn chico" href="02-conciliador-archivos/"><span lang="es">Ver código</span><span lang="en">View code</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tarjeta proyecto">
+        <div class="captura"><img src="assets/capturas/sql.jpg" alt="Tablero del análisis SQL con indicadores y gráficas" loading="lazy"></div>
+        <div class="info">
+          <span class="etiqueta">SQL</span>
+          <h3><span lang="es">Análisis de transferencias con SQL</span><span lang="en">Transfer analysis with SQL</span></h3>
+          <p><span lang="es">10 consultas sobre la base de un banco ficticio, de agregaciones a funciones de ventana, con un tablero y hallazgos.</span><span lang="en">10 queries over a fictional bank's database, from aggregations to window functions, with a dashboard and findings.</span></p>
+          <ul lang="es">
+            <li>CTEs, ROW_NUMBER, RANK, acumulados y promedio móvil</li>
+            <li>Revisión de calidad de datos antes de concluir</li>
+            <li>Tablero con 7 gráficas hechas a mano en SVG</li>
+          </ul>
+          <ul lang="en">
+            <li>CTEs, ROW_NUMBER, RANK, running totals, moving averages</li>
+            <li>Data-quality checks before drawing conclusions</li>
+            <li>Dashboard with 7 hand-built SVG charts</li>
+          </ul>
+          <div class="tags"><span>SQL</span><span>SQLite</span><span>Python</span><span>SVG</span></div>
+          <div class="acciones">
+            <a class="btn primario chico" href="03-analisis-sql/tablero.html"><span lang="es">Abrir tablero</span><span lang="en">Open dashboard</span></a>
+            <a class="btn chico" href="03-analisis-sql/"><span lang="es">Ver consultas</span><span lang="en">View queries</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="habilidades" style="background:var(--fondo-2)">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <div><span class="ojo"><span lang="es">Habilidades</span><span lang="en">Skills</span></span>
+          <h2><span lang="es">Qué sé hacer</span><span lang="en">What I do</span></h2></div>
+      </div>
+      <div class="habilidades">
+        <div class="tarjeta habilidad">
+          <div class="icono"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <h3><span lang="es">Automatización</span><span lang="en">Automation</span></h3>
+          <p><span lang="es">Apps Script, Sheets, Drive y Gmail. Apps web con roles, aprobaciones y reportes.</span><span lang="en">Apps Script, Sheets, Drive and Gmail. Web apps with roles, approvals and reports.</span></p>
+        </div>
+        <div class="tarjeta habilidad">
+          <div class="icono"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+          <h3>SQL</h3>
+          <p><span lang="es">Agregaciones, JOINs, CTEs y funciones de ventana. Preguntas de negocio convertidas en consultas.</span><span lang="en">Aggregations, JOINs, CTEs and window functions. Business questions turned into queries.</span></p>
+        </div>
+        <div class="tarjeta habilidad">
+          <div class="icono"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+          <h3><span lang="es">Conciliación y calidad</span><span lang="en">Reconciliation & quality</span></h3>
+          <p><span lang="es">Cruzar fuentes que deberían cuadrar, encontrar lo que no cuadra y explicar por qué.</span><span lang="en">Matching sources that should agree, finding what doesn't, and explaining why.</span></p>
+        </div>
+        <div class="tarjeta habilidad">
+          <div class="icono"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+          <h3>Python · JavaScript</h3>
+          <p><span lang="es">Scripts y apps pequeñas con pruebas automáticas. Lectura de Excel, CSV y reportes de texto.</span><span lang="en">Scripts and small apps with automated tests. Reading Excel, CSV and text reports.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <div><span class="ojo"><span lang="es">Cómo trabajo</span><span lang="en">How I work</span></span>
+          <h2><span lang="es">Primero el proceso, después el código</span><span lang="en">Process first, code second</span></h2></div>
+      </div>
+      <div class="principios">
+        <div class="tarjeta principio"><h3><span lang="es">Entender el flujo</span><span lang="en">Understand the flow</span></h3>
+          <p><span lang="es">Quién hace qué, en qué orden y qué se revisa. Los controles se diseñan antes de programar.</span><span lang="en">Who does what, in which order, and what gets checked. Controls are designed before coding.</span></p></div>
+        <div class="tarjeta principio"><h3><span lang="es">Probar con datos inventados</span><span lang="en">Test with synthetic data</span></h3>
+          <p><span lang="es">Cada proyecto trae casos armados a propósito y pruebas que confirman que se encuentran todos.</span><span lang="en">Every project ships with seeded cases and tests that confirm all of them are found.</span></p></div>
+        <div class="tarjeta principio"><h3><span lang="es">Que lo use cualquiera</span><span lang="en">Make it usable</span></h3>
+          <p><span lang="es">Pantallas claras, que funcionen en el cel y que expliquen el resultado en palabras simples.</span><span lang="en">Clear screens that work on a phone and explain results in plain words.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="contenedor">
+      <div class="tarjeta contacto">
+        <h2><span lang="es">¿Hablamos?</span><span lang="en">Let's talk</span></h2>
+        <p><span lang="es">Busco un puesto remoto o híbrido en análisis de datos, operaciones o automatización.</span><span lang="en">I'm looking for a remote or hybrid role in data analysis, operations or automation.</span></p>
+        <div class="acciones" style="justify-content:center">
+          <!-- Pendiente: poner el enlace de LinkedIn y el correo de contacto -->
+          <a class="btn" href="#contacto">LinkedIn</a>
+          <a class="btn fantasma" href="#contacto"><span lang="es">Correo</span><span lang="en">Email</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">© 2026 Javier Alejandro Caceres Paniagua · <span lang="es">Todos los datos de este sitio son inventados.</span><span lang="en">All data on this site is synthetic.</span></div>
+</footer>
+
+<script>
+  (function () {
+    var html = document.documentElement, boton = document.getElementById('idioma');
+    function poner(idioma) {
+      html.setAttribute('data-lang', idioma);
+      html.setAttribute('lang', idioma);
+      boton.textContent = idioma === 'es' ? 'EN' : 'ES';
+      try { localStorage.setItem('idioma', idioma); } catch (e) {}
+    }
+    var guardado = new URLSearchParams(location.search).get('lang');
+    try { guardado = guardado || localStorage.getItem('idioma'); } catch (e) {}
+    poner(guardado || ((navigator.language || 'es').slice(0, 2) === 'es' ? 'es' : 'en'));
+    boton.onclick = function () { poner(html.getAttribute('data-lang') === 'es' ? 'en' : 'es'); };
+  })();
+</script>
+</body>
+</html>

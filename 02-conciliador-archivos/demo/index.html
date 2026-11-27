@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conciliador de archivos · Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<style>
+  .encabezado { background: var(--grad); color: #fff; padding: 34px 0 90px; }
+  .encabezado h1 { font-size: clamp(28px, 4.5vw, 40px); font-weight: 800; margin: 8px 0; }
+  .encabezado p { margin: 0; opacity: .9; max-width: 680px; font-size: 17px; }
+  .encabezado .etiqueta { background: rgba(255, 255, 255, .18); color: #fff; }
+  .subir { margin-top: -64px; display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; align-items: stretch; }
+  .zona {
+    position: relative; display: flex; gap: 14px; align-items: center; padding: 18px; cursor: pointer;
+    border: 2px dashed var(--borde); transition: border-color .15s, background .15s;
+  }
+  .zona:hover, .zona.encima { border-color: var(--marca); background: var(--marca-suave); }
+  .zona input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .zona .num { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--grad); color: #fff; font-weight: 800; }
+  .zona b { display: block; }
+  .zona small { color: var(--suave); display: block; }
+  .zona .archivo { color: var(--marca); font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+  .lado { display: flex; flex-direction: column; gap: 10px; justify-content: center; padding: 18px; min-width: 210px; }
+  .tarifa { display: flex; gap: 8px; }
+  .tarifa label { font-size: 12px; color: var(--suave); font-weight: 600; flex: 1; }
+  .tarifa input { width: 100%; margin-top: 4px; padding: 7px 9px; border-radius: 9px; border: 1px solid var(--borde); background: var(--fondo); color: var(--texto); font: inherit; }
+  .bloque { margin-top: 22px; }
+  .control { display: flex; gap: 12px; align-items: center; padding: 14px 18px; border-radius: 14px; font-weight: 600; margin-bottom: 14px; }
+  .control.ok { background: color-mix(in srgb, var(--ok) 12%, transparent); color: var(--ok); }
+  .control.mal { background: color-mix(in srgb, var(--error) 12%, transparent); color: var(--error); }
+  .dos { display: grid; grid-template-columns: 360px 1fr; gap: 14px; align-items: start; }
+  .barra-tipo { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 8px 10px; border-radius: 10px; cursor: pointer; border: 1px solid transparent; width: 100%; background: none; font: inherit; color: inherit; text-align: left; }
+  .barra-tipo:hover { background: var(--fondo-2); }
+  .barra-tipo[aria-pressed="true"] { border-color: var(--marca); background: var(--marca-suave); }
+  .barra-tipo .riel { grid-column: 1 / -1; height: 8px; border-radius: 99px; background: var(--fondo-2); overflow: hidden; }
+  .barra-tipo .riel i { display: block; height: 100%; border-radius: 99px; background: var(--grad); }
+  .barra-tipo span { font-size: 14px; }
+  .barra-tipo b { font-variant-numeric: tabular-nums; }
+  .herr { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .herr input { padding: 8px 11px; border-radius: 10px; border: 1px solid var(--borde); background: var(--fondo); color: var(--texto); font: inherit; min-width: 220px; }
+  .crudo { font: 12.5px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--fondo); border: 1px solid var(--borde); border-radius: 12px; padding: 12px 14px; overflow-x: auto; white-space: pre; }
+  .crudo .c0 { color: var(--serie-6); } .crudo .c1 { color: var(--serie-1); font-weight: 700; } .crudo .c2 { color: var(--serie-5); }
+  .crudo .c3 { color: var(--serie-2); font-weight: 700; } .crudo .c4 { color: var(--serie-3); } .crudo .c5 { color: var(--serie-4); }
+  .crudo .gris { color: var(--suave); opacity: .7; }
+  .aviso { padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--error) 12%, transparent); color: var(--error); font-weight: 600; margin-top: 14px; }
+  .privado { display: inline-flex; gap: 6px; align-items: center; font-size: 13.5px; opacity: .9; margin-top: 14px; }
+  .dos > * { min-width: 0; }
+  @media (max-width: 900px) { .subir, .dos { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="contenedor">
+    <a class="logo" href="../../"><span class="monograma">JC</span> Javier Caceres</a>
+    <nav><a href="../">Código y explicación</a></nav>
+  </div>
+</header>
+
+<div class="encabezado">
+  <div class="contenedor">
+    <span class="etiqueta">Demo · datos inventados</span>
+    <h1>Conciliador de archivos</h1>
+    <p>Cruza los pedidos de una tienda (Excel o CSV) contra la liquidación de ancho fijo de la mensajería y explica cada diferencia.</p>
+    <div class="privado">🔒 Los archivos se leen en tu navegador; no se suben a ningún lado.</div>
+  </div>
+</div>
+
+<main class="contenedor" style="padding-bottom:40px">
+  <div class="subir">
+    <label class="tarjeta zona" id="zonaPedidos">
+      <span class="num">1</span>
+      <span><b>Pedidos de la tienda</b><small>.xlsx o .csv con pedido, fecha, cliente, metodo_pago, total, estado</small><span class="archivo" id="nomPedidos"></span></span>
+      <input type="file" id="archPedidos" accept=".xlsx,.csv">
+    </label>
+    <label class="tarjeta zona" id="zonaLiq">
+      <span class="num">2</span>
+      <span><b>Liquidación de la mensajería</b><small>Reporte de texto de ancho fijo (.txt)</small><span class="archivo" id="nomLiq"></span></span>
+      <input type="file" id="archLiq" accept=".txt,text/plain">
+    </label>
+    <div class="tarjeta lado">
+      <div class="tarifa">
+        <label>Comisión %<input id="porc" type="number" step="0.1" value="3.5"></label>
+        <label>Mínima Q<input id="minima" type="number" step="0.01" value="10.00"></label>
+      </div>
+      <button class="btn primario" id="btnConciliar">Conciliar</button>
+      <button class="btn chico" id="btnEjemplo">Usar archivos de ejemplo</button>
+    </div>
+  </div>
+  <div id="error"></div>
+
+  <div id="resultado" hidden>
+    <div class="bloque">
+      <div class="control" id="control"></div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+
+    <div class="dos bloque">
+      <div class="tarjeta">
+        <h3 style="font-size:16px;margin-bottom:4px">Diferencias por tipo</h3>
+        <p style="margin:0 0 10px;color:var(--suave);font-size:13.5px">Tocá un tipo para filtrar la tabla.</p>
+        <div id="tipos"></div>
+      </div>
+      <div class="tarjeta">
+        <div class="herr">
+          <h3 style="font-size:16px">Detalle <span id="cuantas" style="color:var(--suave);font-weight:500"></span></h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="buscar" placeholder="Buscar pedido o detalle…" aria-label="Buscar">
+            <button class="btn chico" id="btnCsv">Descargar CSV</button>
+          </div>
+        </div>
+        <div class="tabla-env"><table>
+          <thead><tr><th>Tipo</th><th>Pedido</th><th class="n">Tienda</th><th class="n">Mensajería</th><th>Detalle</th></tr></thead>
+          <tbody id="filas"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="tarjeta bloque">
+      <h3 style="font-size:16px;margin-bottom:4px">Así se lee el reporte de ancho fijo</h3>
+      <p style="margin:0 0 12px;color:var(--suave);font-size:13.5px">Cada campo vive en posiciones fijas. Las líneas de detalle se reconocen por su forma; encabezados, rayas y cambios de página se saltan.</p>
+      <div class="crudo" id="crudo"></div>
+      <div class="leyenda" id="leyendaCrudo"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="pie"><div class="contenedor">Proyecto de portafolio de Javier Caceres · todos los datos son inventados.</div></footer>
+
+<script src="conciliador.js"></script>
+<script src="ejemplo.js"></script>
+<script>
+var archivos = { pedidos: null, liquidacion: null };
+var ultimo = null, filtroTipo = '';
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var dinero = function (c) { return (c < 0 ? '-Q' : 'Q') + (Math.abs(c) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+var dineroTxt = function (t) { return t === '' ? '—' : dinero(Math.round(Number(t) * 100)); };
+var COLOR = {
+  'Monto distinto': 'error', 'No liquidado': 'error', 'Cobro en pedido devuelto': 'error', 'No es contra entrega': 'error',
+  'No existe en la tienda': 'alerta', 'Duplicado en la liquidación': 'alerta', 'Duplicado en la tienda': 'alerta',
+  'Comisión distinta a la tarifa': 'info', 'Devuelto sin registrar': 'gris'
+};
+
+function base64ABytes(b64) { var s = atob(b64), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
+
+function poner(tipo, nombre, bytes) {
+  archivos[tipo] = { nombre: nombre, bytes: bytes };
+  $(tipo === 'pedidos' ? 'nomPedidos' : 'nomLiq').textContent = '✓ ' + nombre + ' (' + Math.max(1, Math.round(bytes.length / 1024)) + ' KB)';
+}
+
+function leerArchivo(input, tipo) {
+  var f = input.files[0];
+  if (!f) return;
+  f.arrayBuffer().then(function (buf) { poner(tipo, f.name, new Uint8Array(buf)); });
+}
+
+function usarEjemplo() {
+  poner('pedidos', EJEMPLO.pedidos.nombre, base64ABytes(EJEMPLO.pedidos.base64));
+  poner('liquidacion', EJEMPLO.liquidacion.nombre, base64ABytes(EJEMPLO.liquidacion.base64));
+  conciliar();
+}
+
+function conciliar() {
+  $('error').innerHTML = '';
+  if (!archivos.pedidos || !archivos.liquidacion) { $('error').innerHTML = '<div class="aviso">Subí los dos archivos o usá los de ejemplo.</div>'; return; }
+  var porc = Number($('porc').value), minima = Math.round(Number($('minima').value) * 100);
+  Conciliador.leerTabla(archivos.pedidos.nombre, archivos.pedidos.bytes).then(function (pedidos) {
+    var rep = Conciliador.leerReporte(archivos.liquidacion.bytes);
+    if (!rep.detalles.length) throw new Error('No encontré líneas de detalle en la liquidación. ¿Es el reporte de ancho fijo?');
+    ultimo = Conciliador.conciliar(pedidos, rep.detalles, rep.control, porc, minima);
+    filtroTipo = '';
+    pintar();
+  }).catch(function (e) {
+    $('resultado').hidden = true;
+    $('error').innerHTML = '<div class="aviso">' + esc(e.message || e) + '</div>';
+  });
+}
+
+function pintar() {
+  var r = ultimo.resumen, dif = r.deposito_reportado - r.deposito_esperado;
+  $('resultado').hidden = false;
+  var c = $('control');
+  c.className = 'control ' + (r.control_ok ? 'ok' : 'mal');
+  c.innerHTML = (r.control_ok ? '✓ ' : '⚠ ') + esc(r.control);
+  var kpi = function (valor, nombre, clase) { return '<div class="kpi ' + (clase || '') + '"><div class="valor">' + valor + '</div><div class="nombre">' + nombre + '</div></div>'; };
+  $('kpis').innerHTML =
+    kpi(r.cuadrados + ' <span style="font-size:15px;color:var(--suave)">de ' + r.lineas_liquidacion + '</span>', 'líneas cuadran', 'bueno') +
+    kpi(r.diferencias, 'diferencias encontradas', r.diferencias ? 'malo' : 'bueno') +
+    kpi(dinero(r.deposito_esperado), 'depósito esperado (tienda − tarifa)') +
+    kpi(dinero(r.deposito_reportado), 'depósito reportado por la mensajería') +
+    kpi((dif > 0 ? '+' : '') + dinero(dif), 'diferencia del depósito', dif ? 'malo' : 'bueno');
+
+  var tipos = Object.keys(r.diferencias_por_tipo).sort(function (a, b) { return r.diferencias_por_tipo[b] - r.diferencias_por_tipo[a]; });
+  var max = Math.max.apply(null, tipos.map(function (t) { return r.diferencias_por_tipo[t]; }).concat([1]));
+  $('tipos').innerHTML = tipos.length ? tipos.map(function (t) {
+    var n = r.diferencias_por_tipo[t];
+    return '<button class="barra-tipo" data-tipo="' + esc(t) + '" aria-pressed="' + (filtroTipo === t) + '"><span>' + esc(t) + '</span><b>' + n + '</b><span class="riel"><i style="width:' + (n / max * 100) + '%"></i></span></button>';
+  }).join('') : '<p style="color:var(--ok);font-weight:600">Todo cuadra. 🎉</p>';
+  pintarFilas();
+  pintarCrudo();
+}
+
+function filtradas() {
+  var t = $('buscar').value.toLowerCase();
+  return ultimo.diferencias.filter(function (d) {
+    return (!filtroTipo || d.tipo === filtroTipo) && (!t || (d.pedido + ' ' + d.detalle + ' ' + d.tipo).toLowerCase().indexOf(t) >= 0);
+  });
+}
+
+function pintarFilas() {
+  var l = filtradas();
+  $('cuantas').textContent = '· ' + l.length + (filtroTipo ? ' de ' + ultimo.diferencias.length : '');
+  $('filas').innerHTML = l.length ? l.map(function (d) {
+    return '<tr><td><span class="pill ' + (COLOR[d.tipo] || 'gris') + '">' + esc(d.tipo) + '</span></td><td><b>' + esc(d.pedido) + '</b></td>' +
+      '<td class="n">' + dineroTxt(d.monto_tienda) + '</td><td class="n">' + dineroTxt(d.monto_mensajeria) + '</td><td class="texto">' + esc(d.detalle) + '</td></tr>';
+  }).join('') : '<tr><td colspan="5" style="color:var(--suave)">Nada con ese filtro.</td></tr>';
+}
+
+function pintarCrudo() {
+  var lineas = Conciliador.decodificar(archivos.liquidacion.bytes).split(/\r?\n/).slice(0, 11);
+  var detalle = /^\d{10}  PED-\d{6}/;
+  $('crudo').innerHTML = lineas.map(function (l) {
+    l = l.replace(/\f/g, '');
+    if (!detalle.test(l)) return '<span class="gris">' + esc(l) + '</span>';
+    return Conciliador.LAYOUT.map(function (c, i) {
+      var antes = i ? l.slice(Conciliador.LAYOUT[i - 1][2], c[1] - 1) : '';
+      return esc(antes) + '<span class="c' + i + '">' + esc(l.slice(c[1] - 1, c[2])) + '</span>';
+    }).join('');
+  }).join('\n');
+  var nombres = ['Guía 1–10', 'Pedido 13–24', 'Fecha 27–36', 'Monto 39–52', 'Comisión 55–64', 'Estado 67–78'];
+  $('leyendaCrudo').innerHTML = nombres.map(function (n, i) { return '<span><i style="background:var(--serie-' + [6, 1, 5, 2, 3, 4][i] + ')"></i>' + n + '</span>'; }).join('');
+}
+
+function descargarCsv() {
+  var cols = ['tipo', 'pedido', 'monto_tienda', 'monto_mensajeria', 'detalle'];
+  var csv = [cols.join(',')].concat(filtradas().map(function (d) {
+    return cols.map(function (c) { var v = String(d[c]); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(',');
+  })).join('\n');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'diferencias.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+$('archPedidos').onchange = function () { leerArchivo(this, 'pedidos'); };
+$('archLiq').onchange = function () { leerArchivo(this, 'liquidacion'); };
+['zonaPedidos', 'zonaLiq'].forEach(function (id) {
+  var z = $(id);
+  z.addEventListener('dragover', function () { z.classList.add('encima'); });
+  z.addEventListener('dragleave', function () { z.classList.remove('encima'); });
+  z.addEventListener('drop', function () { z.classList.remove('encima'); });
+});
+$('btnConciliar').onclick = conciliar;
+$('btnEjemplo').onclick = usarEjemplo;
+$('btnCsv').onclick = descargarCsv;
+$('buscar').oninput = pintarFilas;
+$('tipos').onclick = function (ev) {
+  var b = ev.target.closest('[data-tipo]');
+  if (!b) return;
+  filtroTipo = filtroTipo === b.getAttribute('data-tipo') ? '' : b.getAttribute('data-tipo');
+  pintar();
+};
+usarEjemplo();
+</script>
+</body>
+</html>
