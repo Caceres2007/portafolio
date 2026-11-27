@@ -49,8 +49,8 @@ y entrá a `http://localhost:8098/`.
 
 ## Contacto
 
-- LinkedIn: _(pendiente)_
-- Correo: _(pendiente)_
+- LinkedIn: [linkedin.com/in/javier-caceres-a165443b9](https://www.linkedin.com/in/javier-caceres-a165443b9/)
+- Correo: [jalejandro.caceresss@gmail.com](mailto:jalejandro.caceresss@gmail.com)
 
 ---
 
@@ -63,5 +63,7 @@ y entrá a `http://localhost:8098/`.
 - **[SQL analysis](03-analisis-sql/)** ([dashboard](03-analisis-sql/tablero.html)): 10 queries (CTEs, window functions, data quality) over a fictional bank, with a dashboard and findings.
 
 All data in this repository is synthetic. Nothing comes from my employer.
+
+**Contact:** [LinkedIn](https://www.linkedin.com/in/javier-caceres-a165443b9/) · [jalejandro.caceresss@gmail.com](mailto:jalejandro.caceresss@gmail.com)
 
 <sub>© 2026 Javier Alejandro Caceres Paniagua · [Licencia MIT](LICENSE)</sub>
